@@ -1,20 +1,20 @@
 # WhatsApp AI Auto-Reply Bot (Hinglish)
 
-Ganpati Emporium ke liye ek professional WhatsApp AI bot jo **whatsapp-web.js** aur **Google Gemini API** se chalta hai. Sab kuch free tools se bana hai.
+Kashu Fashion Pundri ke liye ek professional WhatsApp AI bot jo **whatsapp-web.js** aur **Google Gemini API** se chalta hai. Sab kuch free tools se bana hai.
 
 ## Folder Structure
 
 ```
 whatsapp-ai-bot/
 ├── index.js              # Bot start kare
-├── config.js             # Shop ka naam, tagline, products, prices, timing, address, owner contact
+├── config.js             # Shop ka naam, tagline, products, prices, timing, address, owner contact, payment details
 ├── .env                  # GEMINI_API_KEY yahan daalo
 ├── .gitignore            # .env, .wwebjs_auth, node_modules ignore kare
 ├── package.json
 ├── README.md
 └── src/
-    ├── ai.js             # Gemini AI integration + system prompt
-    ├── handler.js        # Message handling, rate limit, typing, welcome
+    ├── ai.js             # Gemini AI integration + system prompt + image support + fallback
+    ├── handler.js        # Message handling, rate limit, typing, welcome, human handoff
     ├── memory.js         # Pichli 10 baaton ka history
     ├── templates.js      # Welcome message template
     └── utils.js          # Colored logs, random delay helper
@@ -28,13 +28,20 @@ whatsapp-ai-bot/
 4. Har message ka jawab Gemini AI se. Customer ki pichli 10 baatein yaad rakhta hai.
 5. System prompt `config.js` se banta hai. Hinglish, chhota (2-4 line), friendly jawab. WhatsApp formatting (*bold*, emojis). Pata na ho toh "Main owner se confirm karke batata hoon". Owner ka contact deta hai agar zaroorat ho.
 6. Human feel: "typing..." dikhta hai (`chat.sendStateTyping`) aur 2-4 second random delay.
-7. Image/voice/sticker par bolo ki abhi sirf text samajh sakte hain.
-8. Rate limit: har customer par 1 minute mein max 8 messages.
-9. Gemini error/limit par "Thodi der baad try karein 🙏", bot crash nahi hota.
-10. Console mein rangeen logs (kisne message kiya, kya reply gaya).
-11. Model ka naam variable mein (config.js se badla ja sakta hai).
-12. Har file mein Hinglish comments, beginner-friendly aur modular code.
-13. Sample data: Ganpati Emporium (clothing shop, Pundri, Kaithal).
+7. **Image support** - Customer photo bheje (product photo, screenshot), bot samjh payega (Gemini Vision).
+8. **Multi-language** - Hindi, English, Hinglish mein automatically detect karke usi language mein reply dega.
+9. **Payment info** - UPI, QR code, COD ke baare mein details provide karega.
+10. **Catalog search** - Product category aur price filter search karega.
+11. **Human handoff** - "Owner se baat karo" likhne par automatically human mode mein jaata hai.
+12. **Time-based greeting** - Subah, dopahar, shaam, raat ke hisaab se welcome message change hota hai.
+13. **Analytics** - Kaun puchta hai, kaunsa product zyada puchha, kaunsa time pe zyada messages aate hain.
+14. **Fallback logic** - Gemini fail ho ya rate limit ho, bot crash nahi hota.
+15. Rate limit: har customer par 1 minute mein max 8 messages.
+16. Gemini error/limit par "Thodi der baad try karein 🙏", bot crash nahi hota.
+17. Console mein rangeen logs (kisne message kiya, kya reply gaya).
+18. Model ka naam variable mein (config.js se badla ja sakta hai).
+19. Har file mein Hinglish comments, beginner-friendly aur modular code.
+20. Sample data: Kashu Fashion Pundri (clothing shop, Pundri, Kaithal).
 
 ## Setup (Step-by-Step)
 
@@ -42,7 +49,7 @@ whatsapp-ai-bot/
 Terminal kholein aur is folder mein aayein:
 
 ```powershell
-cd C:\Users\VC\whatsapp-ai-bot
+cd C:\Users\pc\Downloads\Whatsapp-automation
 ```
 
 ### Step 2: Packages install karein
@@ -54,7 +61,6 @@ npm install
 Google AI Studio se free Gemini API key lein (https://aistudio.google.com/app/apikey).
 
 `.env` file kholein aur apni key daalein:
-
 ```
 GEMINI_API_KEY=apni_api_key_yahan_daalo
 ```
