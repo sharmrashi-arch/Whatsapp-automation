@@ -5,16 +5,16 @@ const config = require("../config");
 
 function getWelcomeMessage() {
   const lines = [
-    `*${config.SHOP.name}* 🛍️`,
+    `*${config.SHOP.name}* 🤖`,
     `${config.SHOP.tagline}`,
     "",
-    "Namaste! Main ${config.BOT_NAME} hoon, aapka AI assistant. 🙏",
+    `Namaste! Main ${config.BOT_NAME} hoon. 🙏`,
     "",
     "*Chhota Menu:*",
-    "👉 Products aur prices poochein",
-    "👉 Shop ka address aur timing poochein",
-    "👉 Order place karein",
-    "👉 Owner se baat karne ke liye likhein 'owner'",
+    "👉 AI tools aur prices poochein",
+    "👉 Aaj ki AI news maangein",
+    "👉 Course/service ke baare mein jaanein",
+    "👉 Creator se baat karne ke liye likhein 'creator'",
     "",
     `${config.SHOP.address} | ${config.SHOP.timing}`,
     "",

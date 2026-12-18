@@ -5,7 +5,7 @@ const config = require("../config");
 const { getAIReply } = require("./ai");
 const { addMessage, getHistory } = require("./memory");
 const { getWelcomeMessage } = require("./templates");
-const { log, customerLog, humanDelay, errorLog } = require("./utils");
+const { log, customerLog, replyLog, humanDelay, errorLog } = require("./utils");
 
 // Track karein kis customer ne welcome message paa liya hai
 const welcomedCustomers = new Set();
