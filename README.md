@@ -1,102 +1,109 @@
-# WhatsApp AI Auto-Reply Bot (Hinglish)
+# Instagram Automation — AI Creator Dashboard
 
-Kashu Fashion Pundri ke liye ek professional WhatsApp AI bot jo **whatsapp-web.js** aur **Google Gemini API** se chalta hai. Sab kuch free tools se bana hai.
+`r_565222` (AI Creator) ke liye Instagram automation project. **DM auto-reply, comments auto-reply, daily AI+Tech news auto-post** — sab official Meta API se. Ek web dashboard saari chats, comments aur orders dikhata hai.
+
+## Features (Roadmap)
+
+| Phase | Feature | Status |
+|-------|---------|--------|
+| 1 | Admin Dashboard — DMs, Comments, Orders, AI News panel | ✅ Done |
+| 2 | Meta App setup (official Instagram Login flow) | ⏳ Next |
+| 3 | DM auto-reply (Groq AI — Hinglish + English) | ⏳ |
+| 4 | Comments auto-reply + keyword → DM | ⏳ |
+| 5 | Daily AI+Tech news → Email approval → Feed + Story auto-post | ⏳ |
+| 6 | Voice replies (ElevenLabs) + product images | ⏳ |
+
+### Phase 5 ka flow (news automation):
+```
+GitHub Actions (8:30 AM cron)
+  → 8 official RSS feeds se news (source link ke saath)
+  → Groq AI: headline + 1-2 line summary (EN+HI) + practical topic
+  → Image banao → Cloudinary (public URL)
+  → Email: news + topic + [APPROVE] [EDIT] [SKIP] + broadcast copy msg
+      ↓ (tum click karo)
+Cloudflare Worker /approve/:token
+  → Confirmation page (seedha post nahi)
+  → Confirm → Instagram Feed post + Story (Graph API)
+  → Confirmation email
+```
 
 ## Folder Structure
 
 ```
-whatsapp-ai-bot/
-├── index.js              # Bot start kare
-├── config.js             # Shop ka naam, tagline, products, prices, timing, address, owner contact, payment details
-├── .env                  # GEMINI_API_KEY yahan daalo
-├── .gitignore            # .env, .wwebjs_auth, node_modules ignore kare
-├── package.json
-├── README.md
+instagram-automation/
+├── index.js              # Legacy WhatsApp bot (Phase 3 mein Instagram se replace hoga)
+├── server.js             # Express dashboard server (port 3000)
+├── config.js             # Instagram username, creator details, products, news settings
+├── .env                  # Keys yahan (git mein nahi)
+├── .env.example          # Template — keys tum khud bharogi
+├── data/
+│   └── mock.js           # Dummy DMs, comments, orders (Phase 1 preview)
+├── public/
+│   ├── index.html        # Login page
+│   ├── dashboard.html    # Admin panel (Overview, DMs, Orders, Settings)
+│   ├── app.js            # Frontend logic
+│   └── style.css         # Instagram-accent admin theme
 └── src/
-    ├── ai.js             # Gemini AI integration + system prompt + image support + fallback
-    ├── handler.js        # Message handling, rate limit, typing, welcome, human handoff
-    ├── memory.js         # Pichli 10 baaton ka history
-    ├── templates.js      # Welcome message template
-    └── utils.js          # Colored logs, random delay helper
+    ├── ai.js             # Groq/Gemini AI integration (legacy WhatsApp layer)
+    ├── handler.js        # Message handling (legacy)
+    ├── memory.js         # Chat history (last 10 messages)
+    ├── templates.js      # Welcome message
+    └── utils.js          # Colored logs, human delay
 ```
 
-## Features
+## Setup
 
-1. Terminal mein QR code (`qrcode-terminal`), `LocalAuth` se login save hota hai.
-2. Sirf personal chats mein reply deta hai. Groups, status aur broadcast ignore karta hai.
-3. Pehle message par sundar welcome message (bold heading, emojis, chhota menu).
-4. Har message ka jawab Gemini AI se. Customer ki pichli 10 baatein yaad rakhta hai.
-5. System prompt `config.js` se banta hai. Hinglish, chhota (2-4 line), friendly jawab. WhatsApp formatting (*bold*, emojis). Pata na ho toh "Main owner se confirm karke batata hoon". Owner ka contact deta hai agar zaroorat ho.
-6. Human feel: "typing..." dikhta hai (`chat.sendStateTyping`) aur 2-4 second random delay.
-7. **Image support** - Customer photo bheje (product photo, screenshot), bot samjh payega (Gemini Vision).
-8. **Multi-language** - Hindi, English, Hinglish mein automatically detect karke usi language mein reply dega.
-9. **Payment info** - UPI, QR code, COD ke baare mein details provide karega.
-10. **Catalog search** - Product category aur price filter search karega.
-11. **Human handoff** - "Owner se baat karo" likhne par automatically human mode mein jaata hai.
-12. **Time-based greeting** - Subah, dopahar, shaam, raat ke hisaab se welcome message change hota hai.
-13. **Analytics** - Kaun puchta hai, kaunsa product zyada puchha, kaunsa time pe zyada messages aate hain.
-14. **Fallback logic** - Gemini fail ho ya rate limit ho, bot crash nahi hota.
-15. Rate limit: har customer par 1 minute mein max 8 messages.
-16. Gemini error/limit par "Thodi der baad try karein 🙏", bot crash nahi hota.
-17. Console mein rangeen logs (kisne message kiya, kya reply gaya).
-18. Model ka naam variable mein (config.js se badla ja sakta hai).
-19. Har file mein Hinglish comments, beginner-friendly aur modular code.
-20. Sample data: Kashu Fashion Pundri (clothing shop, Pundri, Kaithal).
-
-## Setup (Step-by-Step)
-
-### Step 1: Folder mein jayein
-Terminal kholein aur is folder mein aayein:
-
-```powershell
-cd C:\Users\pc\Downloads\Whatsapp-automation
-```
-
-### Step 2: Packages install karein
+### 1. Install
 ```powershell
 npm install
 ```
 
-### Step 3: Gemini API key daalein
-Google AI Studio se free Gemini API key lein (https://aistudio.google.com/app/apikey).
-
-`.env` file kholein aur apni key daalein:
+### 2. Keys
+`.env.example` copy karke `.env` banao aur apni keys bharo:
 ```
-GEMINI_API_KEY=apni_api_key_yahan_daalo
+GROQ_API_KEY=...
+DASHBOARD_PASSWORD=...
 ```
 
-### Step 4: Shop ki details change karein (optional)
-`config.js` file kholein aur apni shop ka naam, address, products aur prices daalein.
-
-### Step 5: Bot start karein
+### 3. Dashboard start
 ```powershell
 npm start
 ```
+Browser: `http://localhost:3000` → login: `admin123` (ya `.env` ka `DASHBOARD_PASSWORD`)
 
-Pehli baar start karne par terminal mein ek QR code aayega. Apne WhatsApp app mein **Linked Devices** par jayen aur QR scan karein. Login save ho jayega (`.wwebjs_auth` folder mein).
+### 4. Config
+`config.js` mein:
+- `INSTAGRAM.username` — abhi `r_565222` (easily changeable)
+- `SHOP` — creator details, products, prices
+- News settings (Phase 5 mein)
 
-### Step 6: Test karein
-Apne WhatsApp se bot ke number par message karein. Welcome message aayega, phir AI se jawab aayenge.
+## Tech Stack
 
-## Console Logs
+| Layer | Tool |
+|-------|------|
+| Dashboard | Express + vanilla JS |
+| AI replies | Groq API (Llama) |
+| News sources | 8 official RSS feeds (tested) |
+| Scheduling | GitHub Actions (free cron) |
+| Approve endpoint | Cloudflare Worker (free) |
+| Image hosting | Cloudinary (free tier) |
+| Email | Gmail SMTP (free) |
+| Instagram | Official Graph API (Standard Access — App Review nahi chahiye) |
+| Voice (Phase 6) | ElevenLabs |
 
-- 🟢 Green: Customer ka message aaya
-- 🔵 Blue: Bot ka reply gaya
-- 🟣 Magenta: QR code scan karne ka message
-- 🟡 Yellow: Rate limit exceed
-- 🔴 Red: Error
+## Secrets Policy
 
-## Environment Variables
-
-| Variable | Description |
-|----------|-------------|
-| `GEMINI_API_KEY` | Google Gemini API key (free se AI Studio se lein) |
+- **Code mein kabhi keys nahi** — sirf `.env` (local) ya GitHub/Cloudflare Secrets
+- `.env` git mein nahi jaata (`.gitignore`)
+- Instagram access token Cloudflare Secrets mein, monthly refresh (Phase 5)
 
 ## Notes
 
-- `.wwebjs_auth` folder mein session save hota hai, baar-baar QR scan nahi karna padega.
-- `node_modules` aur `.env` git mein nahi jayenge (`.gitignore` mein hai).
-- Group messages auto-ignore ho jayenge, sirf personal chat par bot reply dega.
+- **App Review nahi chahiye** — sirf apna account (`r_565222`) serve kar rahe ho → Standard Access enough
+- **Story link sticker** API se nahi lagta — story auto-post hogi, sticker tum manually lagoge (2 sec)
+- **Broadcast Channel** par auto-post API nahi hai — email se copy → paste (10 sec)
+- Live sessions: Mon/Wed/Fri 9 PM (config mein changeable)
+- Group topics: practical, honest — koi exaggerated income claims nahi
 
 ## License
 

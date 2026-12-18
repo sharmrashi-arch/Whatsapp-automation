@@ -1,4 +1,4 @@
-// Phase 0 - Admin Dashboard Server (bina WhatsApp/keys ke)
+// Admin Dashboard Server — Instagram AI Creator (r_565222)
 // npm start karo aur browser mein http://localhost:3000 kholein
 
 const express = require("express");

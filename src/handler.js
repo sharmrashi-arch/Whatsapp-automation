@@ -1,4 +1,4 @@
-// Sabhi WhatsApp events aur message handling yahan hota hai.
+// Message handling (legacy WhatsApp layer — Phase 3 mein Instagram DM webhook se replace hoga).
 // Personal chats filter karta hai, rate lagata hai, typing dikhata hai.
 
 const config = require("../config");

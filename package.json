@@ -1,8 +1,8 @@
 {
-  "name": "whatsapp-ai-bot",
-  "version": "1.0.0",
-  "description": "Ganpati Emporium WhatsApp AI Auto-Reply Bot (Hinglish)",
-  "main": "index.js",
+  "name": "instagram-automation",
+  "version": "2.0.0",
+  "description": "Instagram automation for AI creator r_565222 - DM/comments auto-reply, daily AI news auto-post, admin dashboard",
+  "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "bot": "node index.js",

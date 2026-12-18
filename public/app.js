@@ -1,4 +1,4 @@
-// Kashu Fashion Admin Dashboard
+// AI Creator r_565222 - Instagram Admin Dashboard
 
 const API = {
   session: null,
